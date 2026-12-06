@@ -1,8 +1,8 @@
 # Proxmox host configuration and the Kubernetes node network
 
-Talos VMs use a dedicated network for Kubernetes node traffic. The home LAN
-still carries management traffic and gives household devices direct access to
-published services.
+Talos VMs use a dedicated network for Kubernetes node traffic. The homelab
+VLAN carries management traffic and published services. The home gateway
+routes authorized traffic between household devices and the homelab VLAN.
 
 ## Configuration ownership
 
@@ -36,11 +36,10 @@ resource lacks the redistribution policy used here.
 [Reference deployment](https://github.com/nnaka2992/kube_on_proxmox/blob/f5ce2d0d6a1ca45c6921ea4e6d14cc83fcede84d/terraform/network/templates/frr.conf.tftpl) ·
 [Provider schema](https://github.com/bpg/terraform-provider-proxmox/blob/v0.94.0/docs/resources/virtual_environment_sdn_fabric_ospf.md)
 
-A home LAN client reaches the Kubernetes API at `192.168.2.12:6443`. For a
-LoadBalancer service such as Minecraft, a worker answers ARP on `ens18` for
-the service IP. LAN clients can reach it directly using the worker's MAC address.
-The workers remain attached to the home LAN, so isolating household devices
-from servers would require a separate access-control design.
+A household client reaches the Kubernetes API at `192.168.10.12:6443` through
+the home gateway. For a LoadBalancer service such as Minecraft, the gateway
+resolves the service IP on VLAN 10. A worker answers ARP on `ens18` and
+receives the traffic. Inter-VLAN firewall rules govern access from household devices.
 [Talos addressing](../../../talos/talconfig.yaml) ·
 [Cilium L2 policy](../../../kubernetes/apps/kube-system/cilium/l2-policy.yaml) ·
 [LoadBalancer IP pool](../../../kubernetes/apps/kube-system/cilium/ip-pool.yaml)
