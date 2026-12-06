@@ -7,6 +7,8 @@ metadata:
     app: ntfy
 spec:
   replicas: 1
+  strategy:
+    type: Recreate
   selector:
     matchLabels:
       app: ntfy
@@ -53,4 +55,4 @@ spec:
             name: ntfy-config
         - name: cache
           persistentVolumeClaim:
-            claimName: ntfy-cache
+            claimName: ntfy-cache-nfs

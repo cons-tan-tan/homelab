@@ -4,7 +4,7 @@ let
 in
 {
   flake.deploy.nodes.nfs = {
-    hostname = "192.168.2.31";
+    hostname = "192.168.10.31";
     sshUser = "constantan";
 
     profiles.system = {
