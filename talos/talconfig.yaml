@@ -3,7 +3,7 @@
 clusterName: homelab
 talosVersion: v1.14.5
 kubernetesVersion: v1.35.10
-endpoint: https://192.168.2.12:6443
+endpoint: https://192.168.10.12:6443
 
 imageFactory:
   # Talos 1.14 publishes installer images under the metal-installer path.
@@ -44,7 +44,7 @@ controlPlane:
 
 nodes:
   - hostname: k8s-cp-02
-    ipAddress: 192.168.2.12
+    ipAddress: 192.168.10.12
     controlPlane: true
     installDisk: /dev/sda
     ignoreHostname: true
@@ -54,14 +54,14 @@ nodes:
       secureboot: true
       bootMethod: iso
     nameservers: &nameservers
-      - 192.168.0.1
+      - 192.168.10.1
     networkInterfaces:
       - interface: ens18
         addresses:
-          - 192.168.2.12/20
+          - 192.168.10.12/24
         routes:
           - network: 0.0.0.0/0
-            gateway: 192.168.1.1
+            gateway: 192.168.10.1
     patches:
       - |-
         apiVersion: v1alpha1
@@ -70,7 +70,7 @@ nodes:
         auto: off
 
   - hostname: k8s-wk-01
-    ipAddress: 192.168.2.21
+    ipAddress: 192.168.10.21
     controlPlane: false
     installDisk: /dev/sda
     ignoreHostname: true
@@ -79,10 +79,10 @@ nodes:
     networkInterfaces:
       - interface: ens18
         addresses:
-          - 192.168.2.21/20
+          - 192.168.10.21/24
         routes:
           - network: 0.0.0.0/0
-            gateway: 192.168.1.1
+            gateway: 192.168.10.1
     patches:
       - |-
         apiVersion: v1alpha1
@@ -91,7 +91,7 @@ nodes:
         auto: off
 
   - hostname: k8s-wk-02
-    ipAddress: 192.168.2.22
+    ipAddress: 192.168.10.22
     controlPlane: false
     installDisk: /dev/sda
     ignoreHostname: true
@@ -100,10 +100,10 @@ nodes:
     networkInterfaces:
       - interface: ens18
         addresses:
-          - 192.168.2.22/20
+          - 192.168.10.22/24
         routes:
           - network: 0.0.0.0/0
-            gateway: 192.168.1.1
+            gateway: 192.168.10.1
     patches:
       - |-
         machine:
