@@ -4,6 +4,7 @@ metadata:
   name: ntfy
   namespace: ntfy
   annotations:
+    external-dns.alpha.kubernetes.io/controller: k8s-gateway
     cert-manager.io/cluster-issuer: letsencrypt
     # Allow HTTP access from devices without TLS support, such as the Raspberry Pi Pico.
     # Browsers automatically use HTTPS because .dev is HSTS-preloaded.
