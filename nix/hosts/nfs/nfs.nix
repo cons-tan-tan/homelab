@@ -6,7 +6,7 @@
     createMountPoints = true;
     exports = {
       "/srv/nfs" = {
-        "192.168.0.0/20" = [
+        "192.168.10.0/24" = [
           "rw"
           "sync"
           "no_subtree_check"

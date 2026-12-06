@@ -16,7 +16,7 @@ spec:
       create: true
       name: nfs
       parameters:
-        server: 192.168.2.31
+        server: 192.168.10.31
         share: /srv/nfs
         subDir: ${pvc.metadata.namespace}/${pvc.metadata.name}
         onDelete: retain
