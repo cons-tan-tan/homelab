@@ -106,12 +106,20 @@ spec:
         - name: minecraft-proxy
           image: haproxy:3.2-alpine@sha256:79799e8b2977e60802774fa53d29e6b54e045402cdd8a8b9fe43923e7095a047
           imagePullPolicy: IfNotPresent
+          env:
+            - name: POD_IP
+              valueFrom:
+                fieldRef:
+                  fieldPath: status.podIP
           ports:
             - name: minecraft
               containerPort: 25565
               protocol: TCP
             - name: gtnh-admin-ssh
               containerPort: 2222
+              protocol: TCP
+            - name: lan-ssh
+              containerPort: 2223
               protocol: TCP
           securityContext:
             allowPrivilegeEscalation: false

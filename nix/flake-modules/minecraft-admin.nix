@@ -266,6 +266,21 @@
         packages.forge-cfg = forgeCfg;
         packages.forge-cfg-image = forgeCfgImage;
         checks.minecraft-tools = minecraftToolsTest;
+        checks.gtnh-lan-ssh =
+          pkgs.runCommand "gtnh-lan-ssh" { nativeBuildInputs = [ pkgs.yq-go ]; } ''
+            cd ${../../kubernetes/apps/wireguard}
+            listener=$(yq -er '.spec.ports[] | select(.port == 2222) | .targetPort' gtnh-lan.yaml)
+            port=$(listener="$listener" yq -er '
+              .spec.template.spec.containers[].ports[]? | select(.name == strenv(listener)) | .containerPort
+            ' deployment.yaml)
+            grep -Fq "bind \"\''${POD_IP}:$port\"" haproxy.cfg
+            yq -o=json . network-policy.yaml | ${pkgs.lib.getExe pkgs.jq} -e --arg port "$port" '
+              any(.spec.ingressDeny[];
+                any(.fromEndpoints[].matchExpressions[]; .key == "k8s:io.kubernetes.pod.namespace" and .operator == "Exists") and
+                any(.toPorts[].ports[]; .port == $port and .protocol == "TCP"))
+            ' > /dev/null
+            touch "$out"
+          '';
         checks.minecraft-admin-image = imageTest "minecraft-admin" minecraftAdminImage "Cmd";
         checks.forge-cfg-image = imageTest "forge-cfg" forgeCfgImage "Entrypoint";
       }
