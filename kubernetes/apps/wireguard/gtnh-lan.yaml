@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: gtnh-lan
+  namespace: wireguard
+  labels:
+    app.kubernetes.io/name: gtnh-lan
+  annotations:
+    coredns.io/hostname: gtnh.constantan.dev
+    service.cilium.io/type: LoadBalancer
+spec:
+  type: LoadBalancer
+  allocateLoadBalancerNodePorts: false
+  loadBalancerSourceRanges:
+    - 192.168.1.0/24
+    - 192.168.10.0/24
+  selector:
+    app: wireguard-gateway
+  ports:
+    - name: minecraft
+      port: 25565
+      targetPort: minecraft
+    - name: ssh
+      port: 2222
+      targetPort: lan-ssh

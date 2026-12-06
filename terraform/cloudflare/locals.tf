@@ -4,14 +4,6 @@ locals {
   # Public Minecraft gateway (Linode homelab-gateway)
   minecraft_gateway_ip = "172.235.215.105"
 
-  # Game server DNS records
-  # external: gateway IP (public access via Linode gateway)
-  # internal: managed by external-dns via mc-router Service annotation
-  minecraft_servers = {
-    gtnh = {}
-    sb4  = {}
-  }
-
   # Cloudflare Zero Trust
   cf_team_domain = "constantan.cloudflareaccess.com"
   cf_account_id  = data.cloudflare_zone.this.account.id

@@ -4,6 +4,8 @@ resources:
   - namespace.yaml
   - wireguard-private-key-v1.sops.yaml
   - deployment.yaml
+  - gtnh-lan.yaml
+  - network-policy.yaml
 configMapGenerator:
   - name: wireguard-config-template
     namespace: wireguard

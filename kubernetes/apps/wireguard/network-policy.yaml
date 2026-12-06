@@ -1,0 +1,21 @@
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: gtnh-lan-ssh
+  namespace: wireguard
+spec:
+  endpointSelector:
+    matchLabels:
+      app: wireguard-gateway
+  enableDefaultDeny:
+    ingress: false
+  # Cilium skips LoadBalancer source-range checks for in-cluster clients.
+  ingressDeny:
+    - fromEndpoints:
+        - matchExpressions:
+            - key: k8s:io.kubernetes.pod.namespace
+              operator: Exists
+      toPorts:
+        - ports:
+            - port: "2223"
+              protocol: TCP

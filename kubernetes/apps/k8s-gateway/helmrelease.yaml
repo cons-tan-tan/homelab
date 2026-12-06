@@ -1,0 +1,40 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: k8s-gateway
+spec:
+  interval: 30m
+  chartRef:
+    kind: OCIRepository
+    name: k8s-gateway
+  values:
+    image:
+      tag: "1.12.0"
+    service:
+      annotations:
+        lbipam.cilium.io/ips: "192.168.10.254"
+    podSecurityContext:
+      runAsNonRoot: true
+      runAsUser: 65532
+      seccompProfile:
+        type: RuntimeDefault
+    securityContext:
+      allowPrivilegeEscalation: false
+      readOnlyRootFilesystem: true
+      capabilities:
+        drop: ["ALL"]
+    servers:
+      - zones:
+          - zone: constantan.dev
+            use_tcp: true
+        port: 1053
+        servicePort: 53
+        plugins:
+          - name: errors
+          - name: health
+          - name: ready
+          - name: k8s_gateway
+            parameters: constantan.dev
+            configBlock: |-
+              resources Ingress Service
+              serviceLabelSelectors app.kubernetes.io/name=gtnh-lan

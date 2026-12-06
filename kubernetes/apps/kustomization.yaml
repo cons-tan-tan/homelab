@@ -4,6 +4,7 @@ resources:
   - cert-manager
   - default
   - external-dns
+  - k8s-gateway
   - kube-system
   - minecraft
   - ntfy

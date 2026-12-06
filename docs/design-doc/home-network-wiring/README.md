@@ -36,3 +36,15 @@ The UCG provides the default gateway and DHCP for both VLANs.
 The UCG routes household traffic to published service IPs on VLAN 10 according
 to its firewall rules. Kubernetes nodes communicate over separate Proxmox SDN
 subnets. [Proxmox and Kubernetes network design](../proxmox-hosts-and-cluster-network/README.md)
+
+## Split DNS
+
+The UCG forwards `gtnh.constantan.dev` and `ntfy.constantan.dev` to
+[CoreDNS](../../../kubernetes/apps/k8s-gateway/helmrelease.yaml). Other names
+use the UCG's usual resolvers, even when the cluster is offline.
+
+On either VLAN, GTNH resolves to the [proxy Service](../../../kubernetes/apps/wireguard/gtnh-lan.yaml).
+Minecraft uses port 25565. [Admin SSH](../../manual/gtnh-admin/README.md#ssh)
+uses port 2222 and stays available while the game is stopped. Outside the home,
+Linode forwards both ports over WireGuard. CoreDNS publishes ntfy's Ingress
+address on the LAN. Cert-manager uses public DNS-01 TXT records for its certificate.

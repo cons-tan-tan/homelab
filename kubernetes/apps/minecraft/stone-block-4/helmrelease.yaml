@@ -17,7 +17,6 @@ spec:
       tag: java21
     serviceAnnotations:
       mc-router.itzg.me/externalServerName: "sb4.constantan.dev"
-      external-dns.alpha.kubernetes.io/hostname: "sb4.i.constantan.dev"
     minecraftServer:
       eula: "TRUE"
       type: "AUTO_CURSEFORGE"
