@@ -4,15 +4,14 @@
 version: 'v0.0.3'
 workflows:
     '.github/workflows/cache-gc.yaml':
-        - 'mic92/hestia@v3.0.0'
-        - 'nixbuild/nix-quick-install-action@v35'
+        - 'mic92/hestia@v3.2.0'
     '.github/workflows/ci.yaml':
         - 'actions/checkout@v7.0.1'
-        - 'mic92/hestia@v3.0.0'
+        - 'mic92/hestia@v3.2.0'
         - 'nixbuild/nix-quick-install-action@v35'
     '.github/workflows/release.yaml':
         - 'actions/checkout@v7.0.1'
-        - 'mic92/hestia@v3.0.0'
+        - 'mic92/hestia@v3.2.0'
         - 'nixbuild/nix-quick-install-action@v35'
 dependencies:
     'actions/checkout@v7.0.1':
@@ -20,9 +19,9 @@ dependencies:
         commit: 'sha1-3d3c42e5aac5ba805825da76410c181273ba90b1'
         owner_id: 44036562
         repo_id: 197814629
-    'mic92/hestia@v3.0.0':
-        ref: 'v3.0.0'
-        commit: 'sha1-b21a1aaf8c3d5c2e430c9ba278c0f78abd46a320'
+    'mic92/hestia@v3.2.0':
+        ref: 'v3.2.0'
+        commit: 'sha1-3810628b712e04690a9b526954d6036ed3240410'
         owner_id: 96200
         repo_id: 1255744972
     'nixbuild/nix-quick-install-action@v35':
