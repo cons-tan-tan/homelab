@@ -14,8 +14,7 @@ runs:
           extra-trusted-public-keys = niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g=
 
     - name: Start Hestia
-      uses: Mic92/hestia@v3.0.0
+      uses: Mic92/hestia@v3.2.0
       with:
-        version: v3.0.0
+        version: v3.2.0
         upstream-cache-filter: true
-        upstream-cache-key-names: cache.nixos.org-1 niks3.numtide.com-1
