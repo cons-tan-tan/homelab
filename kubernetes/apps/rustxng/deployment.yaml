@@ -13,45 +13,15 @@ spec:
         app: rustxng
     spec:
       automountServiceAccountToken: false
-      nodeSelector:
-        kubernetes.io/arch: amd64
       securityContext:
         runAsNonRoot: true
         runAsUser: 10001
         runAsGroup: 10001
         seccompProfile:
           type: RuntimeDefault
-      initContainers:
-        # A native sidecar starts before RustXNG and only listens on loopback.
-        - name: fastembed
-          image: ghcr.io/cons-tan-tan/rustxng-fastembed:main@sha256:2f83c96efe7ebc1bed7a54d981f1b0a87ad4d53bf1e37219c88c110cf8f18566
-          restartPolicy: Always
-          securityContext:
-            allowPrivilegeEscalation: false
-            readOnlyRootFilesystem: true
-            capabilities:
-              drop: ["ALL"]
-          resources:
-            requests:
-              cpu: 250m
-              memory: 768Mi
-            limits:
-              cpu: "2"
-              memory: 2Gi
-          startupProbe:
-            exec:
-              command: ["/bin/rustxng-fastembed", "--probe"]
-            periodSeconds: 3
-            timeoutSeconds: 3
-            failureThreshold: 30
-          livenessProbe:
-            exec:
-              command: ["/bin/rustxng-fastembed", "--probe"]
-            periodSeconds: 30
-            timeoutSeconds: 3
       containers:
         - name: rustxng
-          image: ghcr.io/rustxng/rustxng:1.8.0@sha256:f5b5f5380cd31d59f0a368b686a1255f249577df5a9d85df4b10ecf0b3780bd9
+          image: ghcr.io/rustxng/rustxng:1.9.0@sha256:3a5c8855d98397f3a69ebcb7e0aafc1e9076d7aa45a66b5ff5125acb6c20d571
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
