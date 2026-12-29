@@ -1,9 +1,20 @@
-# RustXNG ranks Web results using local embeddings.
+[outgoing]
+identified_ua = true
+
 [search]
-embedding_url = "http://127.0.0.1:18998"
-embedding_model = "intfloat/multilingual-e5-small"
-embedding_topk = 5
-embedding_weight = 10.0
+# Keep new upstream search providers opt-in when the image changes.
+engine_allowlist = [
+  "artic", "arxiv", "crates.io", "crossref", "dailymotion",
+  "dblp", "doc catalog", "e-gov laws", "e-gov titles", "europepmc",
+  "github", "hackernews", "hex", "iconify", "mdn",
+  "mixcloud", "mwmbl", "ndl search", "npm", "nuget",
+  "open_meteo", "openstreetmap", "openverse", "osv", "packagist",
+  "photon", "pub.dev", "repology", "resolver", "rubygems",
+  "semantic scholar", "stack overflow", "tldr references", "wiby", "wikibooks",
+  "wikicommons", "wikidata", "wikidata ja sites", "wikinews", "wikipedia",
+  "wikipedia any words", "wikipedia entities", "wikiquote", "wikisource", "wikispecies",
+  "wikiversity", "wikivoyage", "wiktionary",
+]
 
 # Keep title lookup out of general searches. The built-in !egov searches text.
 [[engines]]

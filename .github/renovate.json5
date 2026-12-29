@@ -15,7 +15,6 @@
       matchPackageNames: [
         "ghcr.io/cons-tan-tan/minecraft-admin",
         "ghcr.io/cons-tan-tan/forge-cfg",
-        "ghcr.io/cons-tan-tan/rustxng-fastembed",
       ],
       enabled: true,
       pinDigests: true,
