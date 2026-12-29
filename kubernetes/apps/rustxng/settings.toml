@@ -18,14 +18,14 @@ url_prefix = "https://laws.e-gov.go.jp/law/"
 title_query = "revision_info/law_title"
 content_query = "law_info/law_num"
 
-# Look up an exact Japanese Wikipedia title. The first Wikidata P856 link
-# can be in another language or point to an older site.
+# Normalize one Japanese Wikipedia title at a time to follow redirects.
+# The first P856 link can be in another language or point to an older site.
 [[engines]]
 name = "wikidata ja sites"
 engine = "xpath"
 shortcut = "jpsite"
 categories = ["jp sites"]
-search_url = "https://www.wikidata.org/w/api.php?action=wbgetentities&sites=jawiki&titles={query}&props=labels%7Cdescriptions%7Cclaims&languages=ja&format=xml&maxlag=5"
+search_url = "https://www.wikidata.org/w/api.php?action=wbgetentities&sites=jawiki&titles={query}&normalize=1&props=labels%7Cdescriptions%7Cclaims&languages=ja&format=xml&maxlag=5"
 results_xpath = "//entities/entity"
 url_xpath = "./claims/property[@id='P856']/claim/mainsnak/datavalue/@value"
 title_xpath = "./labels/label/@value"
