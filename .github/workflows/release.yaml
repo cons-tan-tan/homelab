@@ -24,6 +24,9 @@ jobs:
           - name: forge-cfg
             package: forge-cfg-image
             image: ghcr.io/cons-tan-tan/forge-cfg
+          - name: rustxng-fastembed
+            package: rustxng-fastembed-image
+            image: ghcr.io/cons-tan-tan/rustxng-fastembed
     permissions:
       actions: read
       contents: read

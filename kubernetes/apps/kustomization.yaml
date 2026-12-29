@@ -8,4 +8,5 @@ resources:
   - kube-system
   - minecraft
   - ntfy
+  - rustxng
   - wireguard
