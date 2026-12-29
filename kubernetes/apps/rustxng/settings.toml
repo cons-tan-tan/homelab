@@ -30,3 +30,16 @@ results_xpath = "//entities/entity"
 url_xpath = "./claims/property[@id='P856']/claim/mainsnak/datavalue/@value"
 title_xpath = "./labels/label/@value"
 content_xpath = "./descriptions/description/@value"
+
+# !cliref git-log takes an exact tldr pages/common slug.
+# The final link in the summary can point to a third-party manual.
+[[engines]]
+name = "tldr references"
+engine = "xpath"
+shortcut = "cliref"
+categories = ["cli guides"]
+search_url = "https://api.github.com/repos/tldr-pages/tldr/contents/pages/common/{query}.md"
+headers = { Accept = "application/vnd.github.html+json" }
+results_xpath = "//article"
+url_xpath = "(.//blockquote/p/a/@href)[last()]"
+title_xpath = ".//h1"
