@@ -1,0 +1,92 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rustxng
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: rustxng
+  template:
+    metadata:
+      labels:
+        app: rustxng
+    spec:
+      automountServiceAccountToken: false
+      nodeSelector:
+        kubernetes.io/arch: amd64
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      initContainers:
+        # A native sidecar starts before RustXNG and only listens on loopback.
+        - name: fastembed
+          image: ghcr.io/cons-tan-tan/rustxng-fastembed:main@sha256:2f83c96efe7ebc1bed7a54d981f1b0a87ad4d53bf1e37219c88c110cf8f18566
+          restartPolicy: Always
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests:
+              cpu: 250m
+              memory: 768Mi
+            limits:
+              cpu: "2"
+              memory: 2Gi
+          startupProbe:
+            exec:
+              command: ["/bin/rustxng-fastembed", "--probe"]
+            periodSeconds: 3
+            timeoutSeconds: 3
+            failureThreshold: 30
+          livenessProbe:
+            exec:
+              command: ["/bin/rustxng-fastembed", "--probe"]
+            periodSeconds: 30
+            timeoutSeconds: 3
+      containers:
+        - name: rustxng
+          image: ghcr.io/rustxng/rustxng:1.6.1@sha256:e8ef0bb19ffeb7abcb1fa01238c83e1dc293b870d538a31ad7d27b4d248f0682
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          ports:
+            - name: http
+              containerPort: 29483
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              memory: 512Mi
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: http
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 30
+          volumeMounts:
+            - name: settings
+              mountPath: /app/settings.toml
+              subPath: settings.toml
+              readOnly: true
+            - name: rustxng-tmp
+              mountPath: /tmp
+      volumes:
+        - name: settings
+          configMap:
+            name: rustxng-settings
+        - name: rustxng-tmp
+          emptyDir:
+            sizeLimit: 128Mi

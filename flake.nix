@@ -29,6 +29,7 @@
         ./nix/flake-modules/minecraft-admin.nix
         ./nix/flake-modules/nixos.nix
         ./nix/flake-modules/proxmox.nix
+        ./nix/flake-modules/rustxng.nix
       ];
 
       systems = [
