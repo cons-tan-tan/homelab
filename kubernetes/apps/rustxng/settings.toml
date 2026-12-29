@@ -1,6 +1,19 @@
-# Keep the standard sources. RustXNG ranks Web results using local embeddings.
+# RustXNG ranks Web results using local embeddings.
 [search]
 embedding_url = "http://127.0.0.1:18998"
 embedding_model = "intfloat/multilingual-e5-small"
 embedding_topk = 5
 embedding_weight = 10.0
+
+# Keep title lookup out of general searches. The built-in !egov searches text.
+[[engines]]
+name = "e-gov titles"
+engine = "json_engine"
+shortcut = "law"
+categories = ["laws"]
+search_url = "https://laws.e-gov.go.jp/api/2/laws?law_title={query}&repeal_status=None&order=revision_info.law_title&limit=20&response_format=json"
+results_query = "laws"
+url_query = "law_info/law_id"
+url_prefix = "https://laws.e-gov.go.jp/law/"
+title_query = "revision_info/law_title"
+content_query = "law_info/law_num"
