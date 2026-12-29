@@ -2,4 +2,5 @@
 [search]
 embedding_url = "http://127.0.0.1:18998"
 embedding_model = "intfloat/multilingual-e5-small"
-embedding_topk = 10
+embedding_topk = 5
+embedding_weight = 10.0

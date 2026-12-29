@@ -18,10 +18,29 @@ providers. Selecting just one source bypasses embedding re-ranking.
 
 ```bash
 curl -fsSG http://127.0.0.1:29483/search \
-  --data-urlencode 'q=python asyncio documentation' \
+  --data-urlencode 'q=serde rust crate serialization' \
   --data-urlencode 'engines=doc catalog,resolver' \
   -d strict_engines=1 -d language=en -d format=json -d explain=1 |
   jq -e '[.results[] | {title, embedding: .score_breakdown.embedding}] | select(any(.embedding > 0))'
+```
+
+## Find a repository or package
+
+Enter `!gh !crates !npm ripgrep` in the search box to search GitHub,
+crates.io and npm together. If you know the registry, use a single shortcut
+such as `!crates serde`.
+
+For API requests, use `strategy=staged` when a slower source matters. With
+these three engines, RustXNG starts them together and waits for each to
+finish or time out. This can take longer than the default parallel search,
+which can stop early once it has enough results.
+
+```bash
+curl -fsSG http://127.0.0.1:29483/search \
+  --data-urlencode 'q=ripgrep' \
+  --data-urlencode 'engines=github,crates.io,npm' \
+  -d strict_engines=1 -d strategy=staged -d language=en -d format=json |
+  jq '{urls: [.results[:5][].url], errors: .unresponsive_engines}'
 ```
 
 ## Change the ranking
@@ -29,7 +48,9 @@ curl -fsSG http://127.0.0.1:29483/search \
 Edit [settings.toml](../../../kubernetes/apps/rustxng/settings.toml).
 Kustomize includes a content hash in the ConfigMap name, so changes roll the
 Pod. RustXNG sends the query and up to `embedding_topk` title and snippet pairs
-in one request. If the search deadline expires, the existing ranking stands.
+in one request. `embedding_weight` scales the cosine similarity added to
+each score. Only those top results can change places during this step.
+If the search deadline expires, the existing ranking stands.
 Set `embedding_topk = 0` to skip inference and compare the original ranking.
 
 The [adapter](../../../nix/packages/rustxng-fastembed.py) applies the E5
